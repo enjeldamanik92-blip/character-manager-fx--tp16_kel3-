@@ -80,4 +80,5 @@ Ketentuan:
 
 Seluruh anggota kelompok menyetujui kesepakatan teknis ini sebagai pedoman pengembangan Character Manager FX v0.7.
 
+
 Tanggal: ....................
