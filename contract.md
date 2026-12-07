@@ -1,83 +1,65 @@
-# CONTRACT.md
-# Character Manager FX v0.7
+# CONTRACT — Character Manager v0.7
 
-## 1. Tujuan
-Dokumen ini berisi kesepakatan teknis antara anggota kelompok dalam pengembangan aplikasi Character Manager FX menggunakan JavaFX dengan pola arsitektur MVC (Model-View-Controller).
+## 1. Model (milik: [Nama Model Manager])
+Package: com.unpri.charactermanager.model
 
-Kesepakatan ini digunakan agar bagian Model, View, dan Controller dapat terhubung dengan baik tanpa perbedaan nama variabel, komponen, maupun method.
+| Class            | Anggota yang dipakai Controller                          |
+|------------------|----------------------------------------------------------|
+| Character        | new Character(name, type, level) -> IllegalArgumentException |
+|                  | jika nama kosong / type null / level di luar 1-99        |
+|                  | getName(), getType(), getLevel(), getHitPoints(),        |
+|                  | getAttackPower()                                         |
+| CharacterType    | enum (sama persis dengan v0.6)                           |
+| CharacterManager | boolean addCharacter(Character)  (false jika duplikat)   |
+|                  | ArrayList getAllCharacters()  (salinan)       |
+|                  | int getTotalCharacters()                                 |
+|                  | boolean isNameTaken(String)                              |
+|                  | double getAverageLevel()  (0 bila kosong)                |
 
-## 2. Kesepakatan Model – Character
+Kebutuhan Controller -> method Model (hanya ini yang dipakai):
+| Kebutuhan                    | Method                              |
+|------------------------------|-------------------------------------|
+| Tolak nama dobel             | isNameTaken(name)                   |
+| Buat karakter dari input     | new Character(name, type, level)    |
+| Simpan                       | addCharacter(c)                     |
+| Gambar kartu                 | getAllCharacters() + getter Character |
+| Bar status: jumlah           | getTotalCharacters()                |
+| Bar status: rata-rata level  | getAverageLevel()                   |
 
-Class: `Character.java`
+Aturan: model TIDAK mengimpor javafx.* maupun javax.swing.*.
+Model v0.6 tidak diubah, kecuali menambah getAverageLevel() bila belum ada.
 
-Field yang digunakan:
+## 2. View / FXML (milik: [Nama View Manager])
+Berkas: src/main/resources/com/unpri/charactermanager/view/CharacterView.fxml
+fx:controller = com.unpri.charactermanager.view.CharacterController
 
-| No. | Field | Tipe Data |
-|---|---|---|
-| 1 | id | int |
-| 2 | name | String |
-| 3 | type | CharacterType |
-| 4 | level | int |
-| 5 | hitPoints | int |
-| 6 | attackPower | int |
-| 7 | mana | int |
+| fx:id          | Tipe node  | Fungsi                                  |
+|----------------|------------|-----------------------------------------|
+| nameField      | TextField  | Input nama (onAction = #handleSave)     |
+| typeCombo      | ComboBox   | Pilihan CharacterType                   |
+| levelSpinner   | Spinner    | Input level                             |
+| messageLabel   | Label      | Pesan error / sukses                    |
+| cardsBox       | VBox       | Wadah kartu karakter                    |
+| countLabel     | Label      | Jumlah karakter                         |
+| avgLevelLabel  | Label      | Rata-rata level                         |
+| statusLabel    | Label      | Ringkasan status di bar bawah           |
 
-Ketentuan:
-- Model bertanggung jawab menyimpan data karakter.
-- View tidak boleh mengubah aturan bisnis Model.
-- Controller berkomunikasi dengan Model menggunakan method yang tersedia.
+| Tombol | onAction       |
+|--------|----------------|
+| Simpan | #handleSave    |
+| Reset  | #handleReset   |
 
-## 3. Kesepakatan View – FXML
+## 3. Controller (milik: [Nama Controller Manager])
+Class: com.unpri.charactermanager.view.CharacterController
 
-File: `CharacterView.fxml`
+| Method                           | Keterangan                                   |
+|----------------------------------|----------------------------------------------|
+| initialize()                     | Isi typeCombo, atur Spinner                  |
+| setManager(CharacterManager)     | Dipanggil oleh CharacterManagerApp           |
+| handleSave()                     | Baca input -> Model -> refreshList()         |
+| handleReset()                    | Kosongkan input dan pesan                    |
+| refreshList()                    | Bangun ulang kartu + countLabel + avgLevelLabel |
 
-Nama komponen `fx:id` yang disepakati:
-
-| No. | fx:id | Komponen JavaFX | Fungsi |
-|---|---|---|---|
-| 1 | countLabel | Label | Menampilkan jumlah karakter |
-| 2 | nameField | TextField | Mengisi nama karakter |
-| 3 | typeCombo | ComboBox | Memilih tipe karakter |
-| 4 | levelSpinner | Spinner | Mengisi level karakter |
-| 5 | messageLabel | Label | Menampilkan pesan validasi |
-| 6 | cardsBox | VBox | Menampilkan daftar kartu karakter |
-| 7 | statusLabel | Label | Menampilkan status aplikasi |
-
-## 4. Kesepakatan Controller
-
-File: `CharacterController.java`
-
-Method yang disepakati:
-
-| No. | Nama Method | Fungsi |
-|---|---|---|
-| 1 | initialize() | Menginisialisasi komponen tampilan |
-| 2 | handleSave() | Menangani proses penyimpanan karakter |
-| 3 | refreshList() | Memperbarui daftar karakter |
-
-Ketentuan:
-- Nama method harus sama dengan yang dipanggil dari FXML.
-- Tombol Simpan menggunakan `onAction="#handleSave"`.
-- Controller bertugas menghubungkan View dengan Model.
-
-## 5. Aturan Integrasi MVC
-
-1. Model bertanggung jawab terhadap data dan aturan bisnis karakter.
-2. View bertanggung jawab terhadap tampilan menggunakan JavaFX FXML.
-3. Controller bertanggung jawab menghubungkan Model dan View.
-4. Setiap anggota harus mengikuti nama field, fx:id, dan method yang telah disepakati.
-5. Perubahan terhadap kontrak harus disetujui bersama anggota kelompok.
-
-## 6. Pembagian Tugas Kelompok
-
-| Peran | Tanggung Jawab |
-|---|---|
-| Model | Mengelola class Character, CharacterType, dan CharacterManager |
-| View | Membuat tampilan CharacterView.fxml |
-| Controller | Membuat CharacterController dan menghubungkan Model dengan View |
-
-## 7. Persetujuan
-
-Seluruh anggota kelompok menyetujui kesepakatan teknis ini sebagai pedoman pengembangan Character Manager FX v0.7.
-
-Tanggal: ....................
+## 4. Aturan Perubahan
+- Mengubah nama fx:id / method WAJIB lewat PR yang di-approve ketiga anggota.
+- PR yang mengubah kontrak diberi label "contract".
