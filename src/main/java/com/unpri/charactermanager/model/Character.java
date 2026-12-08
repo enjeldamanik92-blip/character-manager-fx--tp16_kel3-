@@ -1,26 +1,32 @@
 package com.unpri.charactermanager.model;
 
-import java.util.Objects;
-
 public class Character {
-    private final String name;
-    private final CharacterType type;
-    private final int level;
+
+    private String name;
+    private CharacterType type;
+    private int level;
+    private int hitPoints;
+    private int attackPower;
 
     public Character(String name, CharacterType type, int level) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nama karakter tidak boleh kosong.");
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Nama tidak boleh kosong");
         }
         if (type == null) {
-            throw new IllegalArgumentException("Tipe karakter tidak boleh null.");
+            throw new IllegalArgumentException("Role wajib dipilih");
         }
         if (level < 1 || level > 99) {
-            throw new IllegalArgumentException("Level karakter harus berada di antara 1 sampai 99.");
+            throw new IllegalArgumentException("Level harus 1-99");
+        }
+        if (type == CharacterType.MAGE && level > 60) {
+            throw new IllegalArgumentException("Role MAGE maksimal level 60");
         }
 
         this.name = name.trim();
         this.type = type;
         this.level = level;
+        this.hitPoints = 50 + (level * 10);
+        this.attackPower = 10 + (level * 3);
     }
 
     public String getName() {
@@ -36,37 +42,10 @@ public class Character {
     }
 
     public int getHitPoints() {
-        return switch (type) {
-            case WARRIOR -> 120 + (level - 1) * 18;
-            case ASSASSIN -> 95 + (level - 1) * 13;
-            case ARCHER -> 90 + (level - 1) * 12;
-            case MAGE -> 80 + (level - 1) * 10;
-        };
+        return hitPoints;
     }
 
     public int getAttackPower() {
-        return switch (type) {
-            case MAGE -> 22 + (level - 1) * 5;
-            case ARCHER -> 18 + (level - 1) * 4;
-            case ASSASSIN -> 20 + (level - 1) * 4;
-            case WARRIOR -> 15 + (level - 1) * 3;
-        };
-    }
-
-    @Override
-    public String toString() {
-        return name + " (" + type + ", Lv. " + level + ")";
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Character other)) return false;
-        return name.equalsIgnoreCase(other.name);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(name.toLowerCase());
+        return attackPower;
     }
 }
