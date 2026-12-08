@@ -49,15 +49,19 @@ public class CharacterController {
                 return;
             }
 
-            Character c = new Character(name, type, level); // Model memvalidasi
-            if (manager.addCharacter(c)) {
-                nameField.clear();
-                messageLabel.setText("");
-                statusLabel.setText("Karakter " + name + " disimpan");
-                refreshList();
-            } else {
-                messageLabel.setText("Karakter gagal disimpan (duplikat).");
+            if (manager.isFull()) {
+                messageLabel.setText("Kapasitas penuh (maksimal "
+                        + CharacterManager.MAX_CHARACTERS + " karakter).");
+                return;
             }
+
+            Character c = new Character(name, type, level); // Model memvalidasi
+            manager.addCharacter(c); // melempar IllegalArgumentException bila gagal
+
+            nameField.clear();
+            messageLabel.setText("");
+            statusLabel.setText("Karakter " + name + " disimpan");
+            refreshList();
         } catch (NumberFormatException e) {
             messageLabel.setText("Level harus berupa angka bulat.");
         } catch (IllegalArgumentException e) {
