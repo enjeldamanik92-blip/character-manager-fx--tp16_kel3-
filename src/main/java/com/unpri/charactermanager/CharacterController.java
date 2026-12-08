@@ -14,7 +14,6 @@ import javafx.scene.layout.VBox;
 
 public class CharacterController {
 
-    // fx:id sesuai CONTRACT.md bagian 3
     @FXML private Label countLabel;
     @FXML private TextField nameField;
     @FXML private ComboBox<CharacterType> typeCombo;
@@ -22,6 +21,7 @@ public class CharacterController {
     @FXML private Label messageLabel;
     @FXML private VBox cardsBox;
     @FXML private Label statusLabel;
+    @FXML private Label averageLabel; // BELUM ada di contract.md, harus disepakati
 
     private final CharacterManager manager = new CharacterManager();
 
@@ -29,12 +29,9 @@ public class CharacterController {
     public void initialize() {
         typeCombo.getItems().setAll(CharacterType.values());
         typeCombo.getSelectionModel().selectFirst();
-
-        // ASUMSI: rentang level 1-100, sesuaikan dengan aturan Model
         levelSpinner.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100, 1));
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 99, 1));
         levelSpinner.setEditable(true);
-
         messageLabel.setText("");
         statusLabel.setText("Siap");
         refreshList();
@@ -47,13 +44,20 @@ public class CharacterController {
             CharacterType type = typeCombo.getValue();
             int level = Integer.parseInt(levelSpinner.getEditor().getText().trim());
 
-            // ASUMSI: Model memvalidasi dan melempar IllegalArgumentException
-            manager.addCharacter(name, type, level);
+            if (manager.isNameTaken(name)) {
+                messageLabel.setText("Nama \"" + name + "\" sudah dipakai.");
+                return;
+            }
 
-            nameField.clear();
-            messageLabel.setText("");
-            statusLabel.setText("Karakter " + name + " disimpan");
-            refreshList();
+            Character c = new Character(name, type, level); // Model memvalidasi
+            if (manager.addCharacter(c)) {
+                nameField.clear();
+                messageLabel.setText("");
+                statusLabel.setText("Karakter " + name + " disimpan");
+                refreshList();
+            } else {
+                messageLabel.setText("Karakter gagal disimpan (duplikat).");
+            }
         } catch (NumberFormatException e) {
             messageLabel.setText("Level harus berupa angka bulat.");
         } catch (IllegalArgumentException e) {
@@ -61,18 +65,24 @@ public class CharacterController {
         }
     }
 
+    @FXML
+    public void handleReset() {
+        nameField.clear();
+        typeCombo.getSelectionModel().selectFirst();
+        levelSpinner.getValueFactory().setValue(1);
+        messageLabel.setText("");
+        statusLabel.setText("Input direset");
+    }
+
     public void refreshList() {
         cardsBox.getChildren().clear();
-
-        // ASUMSI: manager.getAll() mengembalikan List<Character>
-        for (Character c : manager.getAll()) {
-            String text = String.format(
-                    "#%d  %s (%s)  Lv %d  HP %d  ATK %d  MP %d",
-                    c.getId(), c.getName(), c.getType(), c.getLevel(),
-                    c.getHitPoints(), c.getAttackPower(), c.getMana());
+        for (Character c : manager.getAllCharacters()) {
+            String text = String.format("%s (%s)  Lv %d  HP %d  ATK %d",
+                    c.getName(), c.getType(), c.getLevel(),
+                    c.getHitPoints(), c.getAttackPower());
             cardsBox.getChildren().add(new Label(text));
         }
-
-        countLabel.setText("Jumlah karakter: " + manager.getAll().size());
+        countLabel.setText("Jumlah karakter: " + manager.getTotalCharacters());
+        averageLabel.setText("Rata-rata level: " + manager.getAverageLevel());
     }
 }
