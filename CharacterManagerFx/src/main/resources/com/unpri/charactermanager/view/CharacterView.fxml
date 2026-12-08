@@ -6,7 +6,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.unpri.charactermanager.controller.CharacterController"
+            fx:controller="com.unpri.charactermanager.view.CharacterController"
             prefWidth="1050.0"
             prefHeight="680.0"
             style="-fx-background-color: #F4F6FA;">
@@ -59,10 +59,14 @@
                     maxWidth="Infinity"
                     style="-fx-background-color: #233755; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 11;"/>
 
+            <Button text="RESET"
+                    onAction="#handleReset"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #E5E7EB; -fx-text-fill: #233755; -fx-font-weight: bold; -fx-padding: 11;"/>
+
             <Label fx:id="messageLabel"
                    wrapText="true"
                    style="-fx-text-fill: #C0392B;"/>
-
         </VBox>
     </left>
 
@@ -83,23 +87,20 @@
             <ScrollPane fitToWidth="true"
                         VBox.vgrow="ALWAYS"
                         style="-fx-background-color: transparent;">
-
                 <content>
                     <VBox fx:id="cardsBox"
                           spacing="12"
                           fillWidth="true"
                           style="-fx-padding: 5;"/>
                 </content>
-
             </ScrollPane>
-
         </VBox>
     </center>
 
     <!-- STATUS BAR -->
     <bottom>
         <HBox alignment="CENTER_LEFT"
-              spacing="30"
+              spacing="20"
               style="-fx-background-color: #233755; -fx-padding: 15;">
 
             <Label text="Character Manager v0.7"
@@ -112,6 +113,13 @@
 
             <Label fx:id="countLabel"
                    text="0"
+                   style="-fx-text-fill: #F1C40F; -fx-font-weight: bold;"/>
+
+            <Label text="Rata-rata Level:"
+                   style="-fx-text-fill: white;"/>
+
+            <Label fx:id="avgLevelLabel"
+                   text="0.0"
                    style="-fx-text-fill: #F1C40F; -fx-font-weight: bold;"/>
 
             <Label fx:id="statusLabel"
