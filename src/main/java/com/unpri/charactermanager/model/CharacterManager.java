@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 public class CharacterManager {
 
+    
     public static final int MAX_CHARACTERS = 20;
     private ArrayList<Character> characterList;
 
