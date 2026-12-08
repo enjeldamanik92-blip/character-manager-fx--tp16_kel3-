@@ -44,29 +44,49 @@
 
             <Label text="Nama Karakter"/>
             <TextField fx:id="nameField"
-                       promptText="Masukkan nama karakter"/>
+                       promptText="Masukkan nama karakter">
+                <tooltip>
+                    <Tooltip text="Masukkan nama karakter yang ingin ditambahkan."/>
+                </tooltip>
+            </TextField>
 
             <Label text="Tipe Karakter"/>
             <ComboBox fx:id="typeCombo"
                       promptText="Pilih tipe karakter"
-                      maxWidth="Infinity"/>
+                      maxWidth="Infinity">
+                <tooltip>
+                    <Tooltip text="Pilih tipe karakter yang tersedia."/>
+                </tooltip>
+            </ComboBox>
 
             <Label text="Level (1-99)"/>
             <Spinner fx:id="levelSpinner"
                      minWidth="100"
-                     maxWidth="Infinity"/>
+                     maxWidth="Infinity">
+                <tooltip>
+                    <Tooltip text="Tentukan level karakter antara 1 sampai 99."/>
+                </tooltip>
+            </Spinner>
 
             <Region VBox.vgrow="ALWAYS"/>
 
             <Button text="SIMPAN KARAKTER"
                     onAction="#handleSave"
                     maxWidth="Infinity"
-                    style="-fx-background-color: #233755; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 11;"/>
+                    style="-fx-background-color: #233755; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 11;">
+                <tooltip>
+                    <Tooltip text="Klik untuk menyimpan karakter baru."/>
+                </tooltip>
+            </Button>
 
             <Button text="RESET"
                     onAction="#handleReset"
                     maxWidth="Infinity"
-                    style="-fx-background-color: #E5E7EB; -fx-text-fill: #233755; -fx-font-weight: bold; -fx-padding: 11;"/>
+                    style="-fx-background-color: #E5E7EB; -fx-text-fill: #233755; -fx-font-weight: bold; -fx-padding: 11;">
+                <tooltip>
+                    <Tooltip text="Klik untuk mengosongkan kembali form input."/>
+                </tooltip>
+            </Button>
 
             <Label fx:id="messageLabel"
                    wrapText="true"
