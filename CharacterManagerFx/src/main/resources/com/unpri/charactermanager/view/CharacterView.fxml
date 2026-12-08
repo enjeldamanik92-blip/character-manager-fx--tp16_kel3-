@@ -51,7 +51,7 @@
                       promptText="Pilih tipe karakter"
                       maxWidth="Infinity"/>
 
-            <Label text="Level (1–99)"/>
+            <Label text="Level (1-99)"/>
             <Spinner fx:id="levelSpinner"
                      minWidth="100"
                      maxWidth="Infinity"/>
@@ -87,6 +87,10 @@
                 <Label text="Karakter Terdaftar"
                        style="-fx-text-fill: #777777;"/>
             </HBox>
+
+            <Label text="Karakter yang berhasil disimpan akan ditampilkan di bawah ini."
+                   wrapText="true"
+                   style="-fx-font-size: 12px; -fx-text-fill: #777777;"/>
 
             <ScrollPane fitToWidth="true"
                         VBox.vgrow="ALWAYS"
