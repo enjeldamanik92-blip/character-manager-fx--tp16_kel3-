@@ -36,6 +36,10 @@
             <Label text="Tambah Karakter"
                    style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #233755;"/>
 
+            <Label text="Lengkapi informasi karakter untuk menambahkannya ke daftar."
+                   wrapText="true"
+                   style="-fx-font-size: 12px; -fx-text-fill: #777777;"/>
+
             <Separator/>
 
             <Label text="Nama Karakter"/>
@@ -47,7 +51,7 @@
                       promptText="Pilih tipe karakter"
                       maxWidth="Infinity"/>
 
-            <Label text="Level"/>
+            <Label text="Level (1–99)"/>
             <Spinner fx:id="levelSpinner"
                      minWidth="100"
                      maxWidth="Infinity"/>
@@ -87,6 +91,7 @@
             <ScrollPane fitToWidth="true"
                         VBox.vgrow="ALWAYS"
                         style="-fx-background-color: transparent;">
+
                 <content>
                     <VBox fx:id="cardsBox"
                           spacing="12"
