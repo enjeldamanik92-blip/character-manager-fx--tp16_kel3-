@@ -21,7 +21,7 @@ public class CharacterController {
     @FXML private Label messageLabel;
     @FXML private VBox cardsBox;
     @FXML private Label statusLabel;
-    @FXML private Label averageLabel; // BELUM ada di contract.md, harus disepakati
+    @FXML private Label avgLevelLabel; // UBAH: sesuai fx:id di CharacterView.fxml
 
     private final CharacterManager manager = new CharacterManager();
 
@@ -86,7 +86,8 @@ public class CharacterController {
                     c.getHitPoints(), c.getAttackPower());
             cardsBox.getChildren().add(new Label(text));
         }
-        countLabel.setText("Jumlah karakter: " + manager.getTotalCharacters());
-        averageLabel.setText("Rata-rata level: " + manager.getAverageLevel());
+        // UBAH: label judul sudah ada di FXML, jadi di sini hanya angka
+        countLabel.setText(String.valueOf(manager.getTotalCharacters()));
+        avgLevelLabel.setText(String.format("%.1f", manager.getAverageLevel()));
     }
 }
