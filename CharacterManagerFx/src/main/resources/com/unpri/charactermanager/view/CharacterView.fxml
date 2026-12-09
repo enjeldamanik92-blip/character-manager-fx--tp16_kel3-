@@ -96,33 +96,71 @@
 
     <!-- DAFTAR KARAKTER -->
     <center>
-        <VBox spacing="15" style="-fx-padding: 22;">
+        <VBox spacing="20"
+              style="-fx-padding: 25;">
 
-            <HBox alignment="CENTER_LEFT">
+            <VBox spacing="7">
                 <Label text="Daftar Karakter"
-                       style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #233755;"/>
+                       style="-fx-font-size: 25px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #233755;"/>
 
-                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Kelola dan lihat seluruh karakter yang berhasil ditambahkan."
+                       wrapText="true"
+                       style="-fx-font-size: 13px;
+                              -fx-text-fill: #7B8794;"/>
+            </VBox>
 
-                <Label text="Karakter Terdaftar"
-                       style="-fx-text-fill: #777777;"/>
+            <HBox alignment="CENTER_LEFT"
+                  spacing="15"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 12;
+                         -fx-padding: 18;
+                         -fx-border-color: #E5EAF1;
+                         -fx-border-radius: 12;">
+
+                <VBox spacing="6">
+                    <Label text="KOLEKSI KARAKTER"
+                           style="-fx-font-size: 11px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #7B8794;"/>
+
+                    <Label text="Karakter Anda"
+                           style="-fx-font-size: 18px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #233755;"/>
+
+                    <Label text="Karakter yang berhasil disimpan akan muncul di area daftar ini."
+                           wrapText="true"
+                           style="-fx-font-size: 12px;
+                                  -fx-text-fill: #7B8794;"/>
+                </VBox>
             </HBox>
 
-            <Label text="Karakter yang berhasil disimpan akan ditampilkan di bawah ini."
-                   wrapText="true"
-                   style="-fx-font-size: 12px; -fx-text-fill: #777777;"/>
+            <VBox spacing="10"
+                  VBox.vgrow="ALWAYS">
 
-            <ScrollPane fitToWidth="true"
-                        VBox.vgrow="ALWAYS"
-                        style="-fx-background-color: transparent;">
+                <Label text="Daftar Koleksi"
+                       style="-fx-font-size: 15px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #233755;"/>
 
-                <content>
-                    <VBox fx:id="cardsBox"
-                          spacing="12"
-                          fillWidth="true"
-                          style="-fx-padding: 5;"/>
-                </content>
-            </ScrollPane>
+                <ScrollPane fitToWidth="true"
+                            fitToHeight="false"
+                            VBox.vgrow="ALWAYS"
+                            style="-fx-background-color: transparent;
+                                   -fx-background: transparent;
+                                   -fx-border-color: transparent;">
+
+                    <content>
+                        <VBox fx:id="cardsBox"
+                              spacing="14"
+                              fillWidth="true"
+                              style="-fx-padding: 5;"/>
+                    </content>
+                </ScrollPane>
+            </VBox>
+
         </VBox>
     </center>
 
