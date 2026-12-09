@@ -1,0 +1,166 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unpri.charactermanager.view.CharacterController"
+            prefWidth="1050.0"
+            prefHeight="680.0"
+            style="-fx-background-color: #F4F6FA;">
+
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              spacing="15"
+              style="-fx-background-color: #233755; -fx-padding: 20;">
+
+            <Label text="CHARACTER MANAGER"
+                   style="-fx-text-fill: white; -fx-font-size: 23px; -fx-font-weight: bold;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Version 0.7"
+                   style="-fx-text-fill: #DCE6F5; -fx-font-size: 13px;"/>
+        </HBox>
+    </top>
+
+    <!-- FORM INPUT -->
+    <left>
+        <VBox spacing="15"
+              prefWidth="280"
+              style="-fx-background-color: white; -fx-padding: 22;">
+
+            <Label text="Tambah Karakter"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #233755;"/>
+
+            <Label text="Lengkapi informasi karakter untuk menambahkannya ke daftar."
+                   wrapText="true"
+                   style="-fx-font-size: 12px; -fx-text-fill: #777777;"/>
+
+            <Separator/>
+
+            <Label text="Nama Karakter"/>
+
+            <TextField fx:id="nameField"
+                       promptText="Masukkan nama karakter"
+                       onAction="#handleSave"/>
+
+            <Label text="Tipe Karakter"/>
+
+            <ComboBox fx:id="typeCombo"
+                      promptText="Pilih tipe karakter"
+                      maxWidth="Infinity"/>
+
+            <Label text="Level (1-99)"/>
+
+            <Spinner fx:id="levelSpinner"
+                     minWidth="100"
+                     maxWidth="Infinity"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="SIMPAN KARAKTER"
+                    onAction="#handleSave"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #233755; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 11;"/>
+
+            <Button text="RESET"
+                    onAction="#handleReset"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #E5E7EB; -fx-text-fill: #233755; -fx-font-weight: bold; -fx-padding: 11;"/>
+
+            <Label fx:id="messageLabel"
+                   wrapText="true"
+                   style="-fx-text-fill: #C0392B;"/>
+        </VBox>
+    </left>
+
+    <!-- DAFTAR KARAKTER -->
+    <center>
+        <VBox spacing="20"
+              style="-fx-padding: 25;">
+
+            <VBox spacing="7">
+                <Label text="Daftar Karakter"
+                       style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #233755;"/>
+
+                <Label text="Kelola dan lihat seluruh karakter yang berhasil ditambahkan."
+                       wrapText="true"
+                       style="-fx-font-size: 13px; -fx-text-fill: #7B8794;"/>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT"
+                  spacing="15"
+                  style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 18; -fx-border-color: #E5EAF1; -fx-border-radius: 12;">
+
+                <VBox spacing="6">
+                    <Label text="KOLEKSI KARAKTER"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #7B8794;"/>
+
+                    <Label text="Karakter Anda"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #233755;"/>
+
+                    <Label text="Karakter yang berhasil disimpan akan muncul di area daftar ini."
+                           wrapText="true"
+                           style="-fx-font-size: 12px; -fx-text-fill: #7B8794;"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="10"
+                  VBox.vgrow="ALWAYS">
+
+                <Label text="Daftar Koleksi"
+                       style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #233755;"/>
+
+                <ScrollPane fitToWidth="true"
+                            fitToHeight="false"
+                            VBox.vgrow="ALWAYS"
+                            style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+
+                    <content>
+                        <VBox fx:id="cardsBox"
+                              spacing="14"
+                              fillWidth="true"
+                              style="-fx-padding: 5;"/>
+                    </content>
+                </ScrollPane>
+            </VBox>
+
+        </VBox>
+    </center>
+
+    <!-- STATUS BAR -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT"
+              spacing="20"
+              style="-fx-background-color: #233755; -fx-padding: 15;">
+
+            <Label text="Character Manager v0.7"
+                   style="-fx-text-fill: white;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Jumlah Karakter:"
+                   style="-fx-text-fill: white;"/>
+
+            <Label fx:id="countLabel"
+                   text="0"
+                   style="-fx-text-fill: #F1C40F; -fx-font-weight: bold;"/>
+
+            <Label text="Rata-rata Level:"
+                   style="-fx-text-fill: white;"/>
+
+            <Label fx:id="avgLevelLabel"
+                   text="0.0"
+                   style="-fx-text-fill: #F1C40F; -fx-font-weight: bold;"/>
+
+            <Label fx:id="statusLabel"
+                   text="Siap"
+                   style="-fx-text-fill: white;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
