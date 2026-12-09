@@ -1,3 +1,4 @@
+
 package com.unpri.charactermanager;
 
 import com.unpri.charactermanager.model.Character;
@@ -21,7 +22,7 @@ public class CharacterController {
     @FXML private Label messageLabel;
     @FXML private VBox cardsBox;
     @FXML private Label statusLabel;
-    @FXML private Label avgLevelLabel; // UBAH: sesuai fx:id di CharacterView.fxml
+    @FXML private Label avgLevelLabel;
 
     private final CharacterManager manager = new CharacterManager();
 
@@ -29,11 +30,15 @@ public class CharacterController {
     public void initialize() {
         typeCombo.getItems().setAll(CharacterType.values());
         typeCombo.getSelectionModel().selectFirst();
+
         levelSpinner.setValueFactory(
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 99, 1));
+
         levelSpinner.setEditable(true);
+
         messageLabel.setText("");
         statusLabel.setText("Siap");
+
         refreshList();
     }
 
@@ -42,28 +47,38 @@ public class CharacterController {
         try {
             String name = nameField.getText().trim();
             CharacterType type = typeCombo.getValue();
-            int level = Integer.parseInt(levelSpinner.getEditor().getText().trim());
+            int level = Integer.parseInt(
+                    levelSpinner.getEditor().getText().trim());
 
             if (manager.isNameTaken(name)) {
-                messageLabel.setText("Nama \"" + name + "\" sudah dipakai.");
+                messageLabel.setText(
+                        "Nama \"" + name + "\" sudah dipakai.");
                 return;
             }
 
             if (manager.isFull()) {
-                messageLabel.setText("Kapasitas penuh (maksimal "
-                        + CharacterManager.MAX_CHARACTERS + " karakter).");
+                messageLabel.setText(
+                        "Kapasitas penuh (maksimal "
+                        + CharacterManager.MAX_CHARACTERS
+                        + " karakter).");
                 return;
             }
 
-            Character c = new Character(name, type, level); // Model memvalidasi
-            manager.addCharacter(c); // melempar IllegalArgumentException bila gagal
+            Character c = new Character(name, type, level);
+
+            manager.addCharacter(c);
 
             nameField.clear();
             messageLabel.setText("");
+
             statusLabel.setText("Karakter " + name + " disimpan");
+
             refreshList();
+
         } catch (NumberFormatException e) {
-            messageLabel.setText("Level harus berupa angka bulat.");
+            messageLabel.setText(
+                    "Level harus berupa angka bulat.");
+
         } catch (IllegalArgumentException e) {
             messageLabel.setText(e.getMessage());
         }
@@ -72,22 +87,44 @@ public class CharacterController {
     @FXML
     public void handleReset() {
         nameField.clear();
+
         typeCombo.getSelectionModel().selectFirst();
+
         levelSpinner.getValueFactory().setValue(1);
+
         messageLabel.setText("");
         statusLabel.setText("Input direset");
     }
 
     public void refreshList() {
         cardsBox.getChildren().clear();
+
+        if (manager.getTotalCharacters() == 0) {
+            Label empty = new Label(
+                    "Belum ada karakter. Tambahkan lewat form di sebelah kiri.");
+
+            empty.setStyle("-fx-text-fill: #777777;");
+
+            cardsBox.getChildren().add(empty);
+        }
+
         for (Character c : manager.getAllCharacters()) {
-            String text = String.format("%s (%s)  Lv %d  HP %d  ATK %d",
-                    c.getName(), c.getType(), c.getLevel(),
-                    c.getHitPoints(), c.getAttackPower());
+            String text = String.format(
+                    "%s (%s)  Lv %d  HP %d  ATK %d",
+                    c.getName(),
+                    c.getType(),
+                    c.getLevel(),
+                    c.getHitPoints(),
+                    c.getAttackPower()
+            );
+
             cardsBox.getChildren().add(new Label(text));
         }
-        // UBAH: label judul sudah ada di FXML, jadi di sini hanya angka
-        countLabel.setText(String.valueOf(manager.getTotalCharacters()));
-        avgLevelLabel.setText(String.format("%.1f", manager.getAverageLevel()));
+
+        countLabel.setText(
+                String.valueOf(manager.getTotalCharacters()));
+
+        avgLevelLabel.setText(
+                String.format("%.1f", manager.getAverageLevel()));
     }
 }
