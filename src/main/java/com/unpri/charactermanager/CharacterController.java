@@ -118,7 +118,14 @@ public class CharacterController {
                     c.getAttackPower()
             );
 
-            cardsBox.getChildren().add(new Label(text));
+            Label card = new Label(text);
+card.setStyle(
+        "-fx-text-fill: #233755;"
+        + "-fx-font-size: 14px;"
+        + "-fx-font-weight: bold;"
+);
+
+cardsBox.getChildren().add(card);
         }
 
         countLabel.setText(

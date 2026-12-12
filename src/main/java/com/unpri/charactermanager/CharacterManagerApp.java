@@ -12,7 +12,7 @@ public class CharacterManagerApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/com/unpri/charactermanager/CharacterView.fxml"));
+        getClass().getResource("/com/unpri/charactermanager/view/CharacterView.fxml"));
         Scene scene = new Scene(loader.load());
         stage.setTitle("Character Manager");
         stage.setScene(scene);
