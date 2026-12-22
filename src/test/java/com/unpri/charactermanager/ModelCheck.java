@@ -113,4 +113,5 @@ public class ModelCheck {
             throw new AssertionError("Tipe karakter tidak sesuai");
         }
     }
+    
 }

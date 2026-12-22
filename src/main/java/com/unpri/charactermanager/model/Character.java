@@ -2,6 +2,7 @@ package com.unpri.charactermanager.model;
 
 public class Character {
 
+    
     private String name;
     private CharacterType type;
     private int level;

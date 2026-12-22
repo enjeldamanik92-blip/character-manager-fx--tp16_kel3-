@@ -178,5 +178,6 @@ public class CharacterController {
         avgLevelLabel.setText(
             String.format("%.1f", manager.getAverageLevel())
         );
+        
     }
 }

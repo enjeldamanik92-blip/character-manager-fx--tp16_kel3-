@@ -80,6 +80,7 @@
         </VBox>
     </left>
 
+    
     <center>
         <VBox spacing="20"
               style="-fx-padding: 25;">

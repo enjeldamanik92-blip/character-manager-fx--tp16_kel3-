@@ -107,4 +107,5 @@ public class CharacterManager {
         }
         return strongest;
     }
+    
 }
