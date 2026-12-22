@@ -85,19 +85,38 @@ Comparator.comparingInt(Character::getAttackPower).reversed()
 
 Pengurutan dilakukan pada salinan daftar di Controller agar urutan penyimpanan asli di Model (`CharacterManager`) tetap terjaga dan tidak berubah.
 
-## Screenshot
 
-![Aplikasi kosong](docs/01-kosong.png)
+## Screenshot Aplikasi
 
-![Aplikasi berisi data](docs/02-data.png)
+### 1. Tampilan Aplikasi Kosong
+Menampilkan kondisi awal aplikasi sebelum karakter ditambahkan.
+
+![Tampilan aplikasi kosong](docs/01-kosong.png)
+
+### 2. Tampilan Aplikasi Berisi Data
+Menampilkan beberapa karakter yang berhasil ditambahkan beserta informasi karakter.
+
+![Aplikasi berisi data karakter](docs/02-data.png)
+
+### 3. Pesan Error Validasi
+Menampilkan pesan kesalahan ketika pengguna memasukkan data karakter yang tidak valid.
 
 ![Pesan error validasi](docs/03-error.png)
 
-![Scene Builder](docs/04-scene-builder.png)
+### 4. Desain Antarmuka Scene Builder
+Menampilkan rancangan antarmuka Character Manager menggunakan Scene Builder dan komponen FXML.
 
-![Hasil verifikasi terminal model bebas import GUI](docs/05-model_bersih.png)
+![Desain antarmuka Scene Builder](docs/04-scene-builder.png)
 
-![Hasil klik URUT ATK](docs/06-urut-atk.png)
+### 5. Bukti Verifikasi Model
+Menampilkan hasil verifikasi melalui terminal bahwa package Model tidak menggunakan import JavaFX, Swing, maupun AWT.
+
+![Hasil verifikasi Model bebas import GUI](docs/05-model_bersih.png)
+
+### 6. Fitur Urut ATK Tertinggi
+Menampilkan hasil ketika tombol URUT ATK diklik sehingga karakter ditampilkan berdasarkan Attack Power tertinggi.
+
+![Hasil fitur Urut ATK](docs/06-urut-atk.png)
 
 ## Bukti Verifikasi Teknis
 
