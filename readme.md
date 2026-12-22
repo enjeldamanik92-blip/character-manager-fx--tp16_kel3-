@@ -209,6 +209,6 @@ Seluruh anggota bekerja menggunakan branch masing-masing dan melakukan penggabun
 
 ## Analisis Individu (Google Docs, Bagian E di AP22)
 
-- **Enjel Srimelda Damanik:** [Buka Dokumen](https://docs.google.com/document/d/1LWAJTKbzooAY9rs9QK19l3Az3TvDsVRINjYNbnrljx0/edit?usp=sharing)
+- **Enjel Srimelda Damanik:** [Buka Dokumen](https://docs.google.com/document/d/1LWAJTKbzooAY9rs9QK19l3Az3TvDsVRINjYNbnrljx0/edit?tab=t.0#heading=h.egcjuil9pyai)
 - **Hendra Lampita Purba:** [Buka Dokumen](https://docs.google.com/document/d/1dU_yorVP3DAH690E-cAogu3PRiI7y39fBUuBI24a7z4/edit?usp=sharing)
 - **Nicolia Esrwati Siallagan:** [Buka Dokumen](https://docs.google.com/document/d/18zxFiKu7D2ECsJB6GLDEcReL54DI_tpXUWa9h7AN3VA/edit?usp=sharing)
