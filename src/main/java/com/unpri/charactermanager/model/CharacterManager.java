@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 public class CharacterManager {
 
-    
     public static final int MAX_CHARACTERS = 20;
     private ArrayList<Character> characterList;
 
@@ -36,7 +35,7 @@ public class CharacterManager {
             return false;
         }
         String target = name.trim();
-        for (Character c : getAllCharacters()) {
+        for (Character c : characterList) {
             if (c.getName() != null && c.getName().equalsIgnoreCase(target)) {
                 return true;
             }
@@ -56,11 +55,12 @@ public class CharacterManager {
         return null;
     }
 
-    public void removeCharacter(String name) {
+    public boolean removeCharacter(String name) {
         Character target = findByName(name);
         if (target != null) {
-            characterList.remove(target);
+            return characterList.remove(target);
         }
+        return false;
     }
 
     public int getTotalCharacters() {

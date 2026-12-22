@@ -1,9 +1,12 @@
-
 package com.unpri.charactermanager;
 
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterManager;
 import com.unpri.charactermanager.model.CharacterType;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -94,15 +97,31 @@ public class CharacterController {
         nameField.clear();
         typeCombo.getSelectionModel().selectFirst();
         levelSpinner.getValueFactory().setValue(1);
+        levelSpinner.getEditor().setText("1");
 
         messageLabel.setText("");
         statusLabel.setText("Input direset");
     }
 
+    @FXML
+    public void handleSortByAtk() {
+        List<Character> sorted = new ArrayList<>(manager.getAllCharacters());
+        sorted.sort(Comparator.comparingInt(Character::getAttackPower).reversed());
+
+        renderCharacters(sorted);
+        updateSummaryLabels();
+        statusLabel.setText("Urut ATK tertinggi (urutan Model tetap)");
+    }
+
     public void refreshList() {
+        renderCharacters(manager.getAllCharacters());
+        updateSummaryLabels();
+    }
+
+    private void renderCharacters(List<Character> characters) {
         cardsBox.getChildren().clear();
 
-        if (manager.getTotalCharacters() == 0) {
+        if (characters.isEmpty()) {
             Label empty = new Label(
                 "Belum ada karakter. Tambahkan lewat form di sebelah kiri."
             );
@@ -114,10 +133,10 @@ public class CharacterController {
             );
 
             cardsBox.getChildren().add(empty);
+            return;
         }
 
-        for (Character c : manager.getAllCharacters()) {
-
+        for (Character c : characters) {
             String text = String.format(
                 "%s (%s)   Lv %d   HP %d   ATK %d",
                 c.getName(),
@@ -149,7 +168,9 @@ public class CharacterController {
                 new Insets(5, 0, 5, 0)
             );
         }
+    }
 
+    private void updateSummaryLabels() {
         countLabel.setText(
             String.valueOf(manager.getTotalCharacters())
         );

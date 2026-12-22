@@ -69,6 +69,11 @@
                     maxWidth="Infinity"
                     style="-fx-background-color: #E5E7EB; -fx-text-fill: #233755; -fx-font-weight: bold; -fx-padding: 11;"/>
 
+            <Button text="URUT ATK"
+                    onAction="#handleSortByAtk"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #EEF2F7; -fx-text-fill: #233755; -fx-font-weight: bold; -fx-padding: 11;"/>
+
             <Label fx:id="messageLabel"
                    wrapText="true"
                    style="-fx-text-fill: #C0392B;"/>
